@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoreBench | Compare hardware com clareza</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0d1728;
+      --panel: rgba(14, 22, 37, 0.82);
+      --panel-strong: #101c31;
+      --panel-light: rgba(255, 255, 255, 0.04);
+      --text: #f5f8ff;
+      --muted: #a9b6cf;
+      --primary: #2f6df6;
+      --primary-2: #1ca5ff;
+      --primary-3: #173ea8;
+      --success: #22e38c;
+      --warning: #ffd166;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(47, 109, 246, 0.2), transparent 32%),
+        radial-gradient(circle at top right, rgba(28, 165, 255, 0.16), transparent 26%),
+        linear-gradient(180deg, #050a13 0%, #07111f 45%, #091524 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .site-shell {
+      padding: 18px 0 34px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 14, 25, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(47, 109, 246, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.18rem;
+      line-height: 1;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-text p {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #dbe7ff;
+      font-size: 0.94rem;
+      transition: 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+    }
+
+    .nav-button {
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-2) 100%);
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(47, 109, 246, 0.28);
+    }
+
+    .hero {
+      margin-top: 22px;
+      padding: 38px;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(135deg, rgba(47, 109, 246, 0.18), rgba(28, 165, 255, 0.08)),
+        rgba(8, 14, 25, 0.72);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(28, 165, 255, 0.18), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .hero-copy .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #dce8ff;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-copy h2 {
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.04;
+      letter-spacing: -1.2px;
+      margin-bottom: 14px;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.65;
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-2) 100%);
+      box-shadow: 0 12px 24px rgba(47, 109, 246, 0.28);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #e5efff;
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+    }
+
+    .hero-side {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .stat-card strong {
+      font-size: 1.45rem;
+    }
+
+    .section {
+      margin-top: 22px;
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: rgba(8, 14, 25, 0.72);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .section-header h3 {
+      font-size: 1.7rem;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .status-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(34, 227, 140, 0.1);
+      color: #baf6dc;
+      border: 1px solid rgba(34, 227, 140, 0.18);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .top-panel {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      padding: 22px;
+    }
+
+    .selectors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .select-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #eaf1ff;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .price-label {
+      margin-top: 14px;
+    }
+
+    select,
+    input {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      background: #eef3fb;
+      color: #0f1726;
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(47, 109, 246, 0.14);
+    }
+
+    .compare-btn {
+      width: 100%;
+      min-height: 54px;
+      border: 0;
+      border-radius: 16px;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-2) 100%);
+      color: white;
+      font-size: 1.02rem;
+      font-weight: 800;
+      box-shadow: 0 12px 24px rgba(47, 109, 246, 0.28);
+      transition: 0.2s ease;
+    }
+
+    .compare-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #1559f0 0%, #103c9a 100%);
+      border-radius: 24px;
+      padding: 22px;
+      border: 2px solid transparent;
+      box-shadow: 0 16px 28px rgba(0, 0, 0, 0.18);
+      transition: 0.25s ease;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 1.9rem;
+      letter-spacing: -0.4px;
+    }
+
+    .badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .info-list p {
+      margin-bottom: 12px;
+      font-size: 1.02rem;
+      line-height: 1.45;
+    }
+
+    .winner {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-2) 100%);
+      box-shadow: 0 12px 26px rgba(47, 109, 246, 0.22);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .comparison-box,
+    .details-box {
+      margin-top: 18px;
+      background: linear-gradient(180deg, #11388d 0%, #0e2f76 100%);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .comparison-box p {
+      margin-bottom: 10px;
+      line-height: 1.55;
+      font-size: 1.04rem;
+    }
+
+    .details-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .details-title-row h3 {
+      font-size: 1.45rem;
+    }
+
+    .toggle-details-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .details-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .details-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+
+    .details-card p {
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .details-card ul {
+      margin-left: 18px;
+      margin-bottom: 14px;
+      margin-top: 8px;
+    }
+
+    .details-card li {
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card,
+    .future-card,
+    .rank-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .feature-card h4,
+    .future-card h4,
+    .rank-card h4 {
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .feature-card p,
+    .future-card p,
+    .rank-card p {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+
+    .rank-card .tag {
+      display: inline-flex;
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(47, 109, 246, 0.14);
+      color: #d7e5ff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .placeholder-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .tab-panel {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .tab-panel h4 {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .tab-panel p {
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .tab-status {
+      display: inline-flex;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.12);
+      color: #ffe39c;
+      border: 1px solid rgba(255, 209, 102, 0.16);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 22px;
+      padding: 22px 28px;
+      border-radius: 24px;
+      background: rgba(8, 14, 25, 0.7);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .highlight-winner {
+      border-color: var(--success);
+      box-shadow: 0 0 24px rgba(34, 227, 140, 0.38);
+      transform: scale(1.01);
+    }
+
+    .comparison-positive {
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .comparison-neutral {
+      color: var(--warning);
+      font-weight: 800;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .cards-grid,
+      .placeholder-tabs {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .selectors,
+      .results,
+      .details-grid,
+      .cards-grid,
+      .placeholder-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .section {
+        padding: 22px;
+      }
+
+      .hero-copy h2 {
+        font-size: 2.25rem;
+      }
+
+      .card h2 {
+        font-size: 1.55rem;
+      }
+
+      .winner {
+        font-size: 1.06rem;
+      }
+
+      .nav-inner {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="container">
+      <header class="navbar">
+        <div class="nav-inner">
+          <div class="brand">
+            <div class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="cbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2f6df6"/>
+                    <stop offset="100%" stop-color="#1ca5ff"/>
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="18" fill="#081121"/>
+                <path d="M16 18C16 14.6863 18.6863 12 22 12H40C49.9411 12 58 20.0589 58 30C58 39.9411 49.9411 48 40 48H22C18.6863 48 16 45.3137 16 42V18Z" fill="url(#cbGrad)"/>
+                <path d="M25 22H40.5C45.1944 22 49 25.8056 49 30.5C49 35.1944 45.1944 39 40.5 39H25V22Z" fill="#081121" opacity="0.88"/>
+                <path d="M29 27H40C41.6569 27 43 28.3431 43 30C43 31.6569 41.6569 33 40 33H29V27Z" fill="url(#cbGrad)"/>
+                <rect x="9" y="20" width="4" height="4" rx="1" fill="#1ca5ff"/>
+                <rect x="9" y="30" width="4" height="4" rx="1" fill="#1ca5ff"/>
+                <rect x="9" y="40" width="4" height="4" rx="1" fill="#1ca5ff"/>
+                <rect x="51" y="20" width="4" height="4" rx="1" fill="#2f6df6"/>
+                <rect x="51" y="30" width="4" height="4" rx="1" fill="#2f6df6"/>
+                <rect x="51" y="40" width="4" height="4" rx="1" fill="#2f6df6"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h1>CoreBench</h1>
+              <p>Performance real. Escolha inteligente.</p>
+            </div>
+          </div>
+
+          <nav class="nav-links">
+            <a href="#comparador" class="nav-link">Comparar GPUs</a>
+            <a href="#rankings" class="nav-link">Rankings</a>
+            <a href="#guias" class="nav-link">Guias</a>
+            <a href="#sobre" class="nav-link">Sobre</a>
+            <a href="#contato" class="nav-button">Contato</a>
+          </nav>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">⚡ Plataforma de análise de placas de vídeo</div>
+            <h2>Escolha a GPU certa sem achismo.</h2>
+            <p>
+              Compare desempenho, preço real, tecnologias embarcadas e custo-benefício em uma interface clara,
+              moderna e pensada para quem quer montar um PC com mais confiança.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#comparador" class="btn-primary">Comparar agora</a>
+              <a href="#guias" class="btn-secondary">Ver estrutura futura</a>
+            </div>
+          </div>
+
+          <div class="hero-side">
+            <div class="hero-stats">
+              <div class="stat-card">
+                <span>GPUs cadastradas</span>
+                <strong id="gpuCountHero">20+</strong>
+              </div>
+              <div class="stat-card">
+                <span>Comparação inteligente</span>
+                <strong>Preço × FPS</strong>
+              </div>
+              <div class="stat-card">
+                <span>Tecnologias</span>
+                <strong>DLSS · FSR · XeSS</strong>
+              </div>
+              <div class="stat-card">
+                <span>Foco</span>
+                <strong>1080p · 1440p</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="comparador">
+        <div class="section-header">
+          <div>
+            <h3>Comparador principal</h3>
+            <p>
+              Escolha duas placas, defina o preço que você encontrou e veja qual faz mais sentido para a sua compra.
+            </p>
+          </div>
+          <div class="status-pill">Módulo ativo</div>
+        </div>
+
+        <div class="top-panel">
+          <div class="selectors">
+            <div class="select-box">
+              <label for="gpu1">Placa 1</label>
+              <select id="gpu1"></select>
+
+              <label for="customPrice1" class="price-label">Preço encontrado (opcional)</label>
+              <input type="number" id="customPrice1" placeholder="Ex: 2499" min="1" />
+            </div>
+
+            <div class="select-box">
+              <label for="gpu2">Placa 2</label>
+              <select id="gpu2"></select>
+
+              <label for="customPrice2" class="price-label">Preço encontrado (opcional)</label>
+              <input type="number" id="customPrice2" placeholder="Ex: 2799" min="1" />
+            </div>
+          </div>
+
+          <button id="compareBtn" class="compare-btn">Comparar agora</button>
+
+          <div id="results" class="results hidden">
+            <div class="card" id="card1">
+              <div class="card-top">
+                <h2 id="name1">GPU 1</h2>
+                <span class="badge">Comparação</span>
+              </div>
+
+              <div class="info-list">
+                <p><strong>Preço usado:</strong> <span id="price1"></span></p>
+                <p><strong>Valorant:</strong> <span id="valorant1"></span> FPS</p>
+                <p><strong>Warzone:</strong> <span id="warzone1"></span> FPS</p>
+                <p><strong>Cyberpunk:</strong> <span id="cyberpunk1"></span> FPS</p>
+                <p><strong>Média de FPS:</strong> <span id="avg1"></span></p>
+                <p><strong>Custo por FPS:</strong> <span id="cost1"></span></p>
+              </div>
+            </div>
+
+            <div class="card" id="card2">
+              <div class="card-top">
+                <h2 id="name2">GPU 2</h2>
+                <span class="badge">Comparação</span>
+              </div>
+
+              <div class="info-list">
+                <p><strong>Preço usado:</strong> <span id="price2"></span></p>
+                <p><strong>Valorant:</strong> <span id="valorant2"></span> FPS</p>
+                <p><strong>Warzone:</strong> <span id="warzone2"></span> FPS</p>
+                <p><strong>Cyberpunk:</strong> <span id="cyberpunk2"></span> FPS</p>
+                <p><strong>Média de FPS:</strong> <span id="avg2"></span></p>
+                <p><strong>Custo por FPS:</strong> <span id="cost2"></span></p>
+              </div>
+            </div>
+          </div>
+
+          <div id="winner" class="winner hidden"></div>
+          <div id="comparisonDetails" class="comparison-box hidden"></div>
+
+          <div id="detailsSection" class="details-box hidden">
+            <div class="details-title-row">
+              <h3>Mais informações</h3>
+              <button id="toggleDetailsBtn" class="toggle-details-btn" type="button">Ocultar detalhes</button>
+            </div>
+            <div id="detailsContent"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="rankings">
+        <div class="section-header">
+          <div>
+            <h3>Rankings e atalhos</h3>
+            <p>Área pronta para receber rankings automáticos por faixa de preço, resolução e categoria de uso.</p>
+          </div>
+          <div class="status-pill">Próxima fase</div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="rank-card">
+            <h4>Melhor custo-benefício</h4>
+            <p>Lista automática das placas que entregam mais FPS por real investido.</p>
+            <span class="tag">Planejado</span>
+          </div>
+          <div class="rank-card">
+            <h4>Melhor para 1080p</h4>
+            <p>Seleção focada em Full HD com bom desempenho competitivo e AAA.</p>
+            <span class="tag">Planejado</span>
+          </div>
+          <div class="rank-card">
+            <h4>Melhor para 1440p</h4>
+            <p>Categoria dedicada para quem busca folga de performance em resoluções mais altas.</p>
+            <span class="tag">Planejado</span>
+          </div>
+          <div class="rank-card">
+            <h4>Categoria premium</h4>
+            <p>Espaço para placas topo de linha com foco em ray tracing e longevidade.</p>
+            <span class="tag">Planejado</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="guias">
+        <div class="section-header">
+          <div>
+            <h3>Estrutura futura do site</h3>
+            <p>Essas abas já estão aqui para você visualizar a direção do produto, mesmo antes de estarem funcionais.</p>
+          </div>
+          <div class="status-pill">Base criada</div>
+        </div>
+
+        <div class="placeholder-tabs">
+          <div class="tab-panel">
+            <h4>Guias de compra</h4>
+            <p>
+              Página para explicar qual GPU escolher por orçamento, perfil de uso, monitor e tipo de jogo.
+            </p>
+            <span class="tab-status">Em construção</span>
+          </div>
+
+          <div class="tab-panel">
+            <h4>Biblioteca de tecnologias</h4>
+            <p>
+              Área para explicar de forma simples o que são DLSS, FSR, XeSS, ray tracing, VRAM, barramento e TDP.
+            </p>
+            <span class="tab-status">Em construção</span>
+          </div>
+
+          <div class="tab-panel">
+            <h4>Comparador avançado</h4>
+            <p>
+              Módulo futuro com filtros por preço, fabricante, resolução, consumo, geração e até favoritos do usuário.
+            </p>
+            <span class="tab-status">Em construção</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sobre">
+        <div class="section-header">
+          <div>
+            <h3>Por que usar a CoreBench?</h3>
+            <p>O objetivo é simples: transformar dados de hardware em decisões mais claras para o usuário.</p>
+          </div>
+          <div class="status-pill">Identidade definida</div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="feature-card">
+            <h4>Preço real do usuário</h4>
+            <p>O comparador usa o preço que a pessoa encontrou, e não apenas um valor fixo salvo no sistema.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Decisão mais inteligente</h4>
+            <p>A análise compara ganho de desempenho contra aumento de preço, em vez de só apontar a placa mais forte.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Leitura simples</h4>
+            <p>Mesmo quem não entende tudo de hardware consegue visualizar vantagem, custo por FPS e especificações.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Expansão fácil</h4>
+            <p>A base já está pronta para filtros, rankings, páginas internas, favoritos e comparação por orçamento.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contato">
+        <div class="section-header">
+          <div>
+            <h3>Contato e roadmap</h3>
+            <p>Área inicial pensada para no futuro receber formulário, links sociais, changelog e novidades da plataforma.</p>
+          </div>
+          <div class="status-pill">Placeholder profissional</div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="future-card">
+            <h4>Contato comercial</h4>
+            <p>Espaço para e-mail de suporte, parcerias e informações da plataforma.</p>
+          </div>
+          <div class="future-card">
+            <h4>Roadmap público</h4>
+            <p>Planejamento das próximas funcionalidades, melhorias visuais e expansão do banco de dados.</p>
+          </div>
+          <div class="future-card">
+            <h4>Changelog</h4>
+            <p>Histórico de atualizações para o usuário entender o que mudou no produto ao longo do tempo.</p>
+          </div>
+          <div class="future-card">
+            <h4>Redes e comunidade</h4>
+            <p>Links para GitHub, portfólio, redes sociais e possíveis canais de conteúdo no futuro.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>
+          <strong>CoreBench</strong>
+          <p>Performance real. Escolha inteligente.</p>
+        </div>
+        <p>
+          Protótipo funcional de uma plataforma de comparação de hardware com foco em clareza, visual premium e evolução contínua.
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const gpus = [
+      {
+        nome: "RX 6600",
+        preco: 1400,
+        valorant: 280,
+        warzone: 85,
+        cyberpunk: 55,
+        specs: {
+          vram: "8GB GDDR6",
+          barramento: "128-bit",
+          arquitetura: "RDNA 2",
+          ano: 2021,
+          tdp: "132W",
+          tecnologias: "FSR, Ray Tracing"
+        },
+        pros: ["Ótimo custo-benefício", "Baixo consumo", "Boa para 1080p"],
+        contras: ["Ray Tracing fraco", "Sem DLSS"]
+      },
+      {
+        nome: "RX 6650 XT",
+        preco: 1550,
+        valorant: 305,
+        warzone: 92,
+        cyberpunk: 60,
+        specs: {
+          vram: "8GB GDDR6",
+          barramento: "128-bit",
+          arquitetura: "RDNA 2",
+          ano: 2022,
+          tdp: "180W",
+          tecnologias: "FSR, Ray Tracing"
+        },
+        pros: ["Mais forte que a RX 6600", "Boa em Full HD"],
+        contras: ["8GB de VRAM", "RT limitado"]
+      },
+      {
+        nome: "RX 6700 XT",
+        preco: 1800,
+        valorant: 350,
+        warzone: 110,
+        cyberpunk: 70,
+        specs: {
+          vram: "12GB GDDR6",
+          barramento: "192-bit",
+          arquitetura: "RDNA 2",
+          ano: 2021,
+          tdp: "230W",
+          tecnologias: "FSR, Ray Tracing"
+        },
+        pros: ["12GB de VRAM", "Ótima em 1440p"],
+        contras: ["Consumo mais alto", "RT mediano"]
+      },
+      {
+        nome: "RX 6750 XT",
+        preco: 1950,
+        valorant: 365,
+        warzone: 116,
+        cyberpunk: 74,
+        specs: {
+          vram: "12GB GDDR6",
+          barramento: "192-bit",
+          arquitetura: "RDNA 2",
+          ano: 2022,
+          tdp: "250W",
+          tecnologias: "FSR, Ray Tracing"
+        },
+        pros: ["Forte em 1440p", "Boa quantidade de VRAM"],
+        contras: ["Consumo alto", "RT abaixo da NVIDIA"]
+      },
+      {
+        nome: "RX 7600",
+        preco: 1650,
+        valorant: 320,
+        warzone: 96,
+        cyberpunk: 63,
+        specs: {
+          vram: "8GB GDDR6",
+          barramento: "128-bit",
+          arquitetura: "RDNA 3",
+          ano: 2023,
+          tdp: "165W",
+          tecnologias: "FSR 3, Ray Tracing"
+        },
+        pros: ["Nova geração", "Boa eficiência"],
+        contras: ["8GB de VRAM", "1440p limitado"]
+      },
+      {
+        nome: "RX 7700 XT",
+        preco: 2600,
+        valorant: 420,
+        warzone: 125,
+        cyberpunk: 82,
+        specs: {
+          vram: "12GB GDDR6",
+          barramento: "192-bit",
+          arquitetura: "RDNA 3",
+          ano: 2023,
+          tdp: "245W",
+          tecnologias: "FSR 3, Ray Tracing"
+        },
+        pros: ["Muito forte em 1440p", "Boa performance bruta"],
+        contras: ["Preço pode variar bastante", "RT ainda atrás da NVIDIA"]
+      },
+      {
+        nome: "RX 7800 XT",
+        preco: 3200,
+        valorant: 460,
+        warzone: 140,
+        cyberpunk: 95,
+        specs: {
+          vram: "16GB GDDR6",
+          barramento: "256-bit",
+          arquitetura: "RDNA 3",
+          ano: 2023,
+          tdp: "263W",
+          tecnologias: "FSR 3, Ray Tracing"
+        },
+        pros: ["16GB de VRAM", "Excelente em 1440p"],
+        contras: ["Consumo alto", "Preço mais elevado"]
+      },
+      {
+        nome: "RX 7900 GRE",
+        preco: 3600,
+        valorant: 490,
+        warzone: 150,
+        cyberpunk: 108,
+        specs: {
+          vram: "16GB GDDR6",
+          barramento: "256-bit",
+          arquitetura: "RDNA 3",
+          ano: 2024,
+          tdp: "260W",
+          tecnologias: "FSR 3, Ray Tracing"
+        },
+        pros: ["Muito forte", "16GB de VRAM", "Ótima em 1440p e 4K leve"],
+        contras: ["Cara", "RT não é o foco"]
+      },
+      {
+        nome: "RTX 2060",
+        preco: 1300,
+        valorant: 250,
+        warzone: 78,
+        cyberpunk: 52,
+        specs: {
+          vram: "6GB GDDR6",
+          barramento: "192-bit",
+          arquitetura: "Turing",
+          ano: 2019,
+          tdp: "160W",
+          tecnologias: "DLSS, Ray Tracing"
+        },
+        pros: ["Ainda segura muitos jogos", "Tem DLSS"],
+        contras: ["Só 6GB VRAM", "Já está envelhecendo"]
+      },
+      {
+        nome: "RTX 3060",
+        preco: 1700,
+        valorant: 300,
+        warzone: 95,
+        cyberpunk: 65,
+        specs: {
+          vram: "12GB GDDR6",
+          barramento: "192-bit",
+          arquitetura: "Ampere",
+          ano: 2021,
+          tdp: "170W",
+          tecnologias: "DLSS, Ray Tracing"
+        },
+        pros: ["12GB de VRAM", "DLSS ajuda bastante"],
+        contras: ["Desempenho bruto menor que rivais AMD"]
+      },
+      {
+        nome: "RTX 3060 Ti",
+        preco: 2100,
+        valorant: 360,
+        warzone: 112,
+        cyberpunk: 76,
+        specs: {
+          vram: "8GB GDDR6",
+          barramento: "256-bit",
+          arquitetura: "Ampere",
+          ano: 2020,
+          tdp: "200W",
+          tecnologias: "DLSS, Ray Tracing"
+        },
+        pros: ["Desempenho muito bom", "Boa para 1440p leve"],
+        contras: ["8GB de VRAM", "Preço depende muito do mercado"]
+      },
+      {
+        nome: "RTX 3070",
+        preco: 2400,
+        valorant: 390,
+        warzone: 120,
+        cyberpunk: 83,
+        specs: {
+          vram: "8GB GDDR6",
+          barramento: "256-bit",
+          arquitetura: "Ampere",
+          ano: 2020,
+          tdp: "220W",
+          tecnologias: "DLSS, Ray Tracing"
+        },
+        pros: ["Muito forte em raster", "Bom RT com DLSS"],
+        contras: ["8GB de VRAM", "Consumo mais alto"]
+      },
+      {
+        nome: "RTX 4060",
+        preco: 2000,
+        valorant: 340,
+        warzone: 100,
+        cyberpunk: 72,
+        specs: {
+          vram: "8GB GDDR6",
+          barramento: "128-bit",
+          arquitetura: "Ada Lovelace",
+          ano: 2023,
+          tdp: "115W",
+          tecnologias: "DLSS 3, Ray Tracing"
+        },
+        pros: ["Muito eficiente", "DLSS 3", "Baixo consumo"],
+        contras: ["8GB de VRAM", "Ganho geracional discutível"]
+      },
+      {
+        nome: "RTX 4060 Ti",
+        preco: 2450,
+        valorant: 390,
+        warzone: 116,
+        cyberpunk: 82,
+        specs: {
+          vram: "8GB GDDR6",
+          barramento: "128-bit",
+          arquitetura: "Ada Lovelace",
+          ano: 2023,
+          tdp: "160W",
+          tecnologias: "DLSS 3, Ray Tracing"
+        },
+        pros: ["Boa eficiência", "DLSS 3 ajuda muito"],
+        contras: ["Preço alto pelo que entrega", "8GB em muitas versões"]
+      },
+      {
+        nome: "RTX 4070",
+        preco: 3500,
+        valorant: 480,
+        warzone: 145,
+        cyberpunk: 105,
+        specs: {
+          vram: "12GB GDDR6X",
+          barramento: "192-bit",
+          arquitetura: "Ada Lovelace",
+          ano: 2023,
+          tdp: "200W",
+          tecnologias: "DLSS 3, Ray Tracing"
+        },
+        pros: ["Excelente RT", "Boa eficiência", "12GB VRAM"],
+        contras: ["Cara"]
+      },
+      {
+        nome: "RTX 4070 Super",
+        preco: 3950,
+        valorant: 510,
+        warzone: 154,
+        cyberpunk: 114,
+        specs: {
+          vram: "12GB GDDR6X",
+          barramento: "192-bit",
+          arquitetura: "Ada Lovelace",
+          ano: 2024,
+          tdp: "220W",
+          tecnologias: "DLSS 3, Ray Tracing"
+        },
+        pros: ["Muito forte", "Excelente em 1440p"],
+        contras: ["Preço alto"]
+      },
+      {
+        nome: "RTX 4080 Super",
+        preco: 6900,
+        valorant: 620,
+        warzone: 190,
+        cyberpunk: 145,
+        specs: {
+          vram: "16GB GDDR6X",
+          barramento: "256-bit",
+          arquitetura: "Ada Lovelace",
+          ano: 2024,
+          tdp: "320W",
+          tecnologias: "DLSS 3, Ray Tracing"
+        },
+        pros: ["Muito poderosa", "RT excelente", "16GB VRAM"],
+        contras: ["Muito cara", "Consumo alto"]
+      },
+      {
+        nome: "Arc A580",
+        preco: 1350,
+        valorant: 255,
+        warzone: 80,
+        cyberpunk: 54,
+        specs: {
+          vram: "8GB GDDR6",
+          barramento: "256-bit",
+          arquitetura: "Xe HPG",
+          ano: 2023,
+          tdp: "185W",
+          tecnologias: "XeSS, Ray Tracing"
+        },
+        pros: ["Preço competitivo", "Tem XeSS"],
+        contras: ["Drivers podem variar conforme o jogo"]
+      },
+      {
+        nome: "Arc A750",
+        preco: 1500,
+        valorant: 285,
+        warzone: 88,
+        cyberpunk: 60,
+        specs: {
+          vram: "8GB GDDR6",
+          barramento: "256-bit",
+          arquitetura: "Xe HPG",
+          ano: 2022,
+          tdp: "225W",
+          tecnologias: "XeSS, Ray Tracing"
+        },
+        pros: ["Boa opção em promoções", "Evoluiu bastante em drivers"],
+        contras: ["Consumo relativamente alto"]
+      },
+      {
+        nome: "Arc A770",
+        preco: 1850,
+        valorant: 315,
+        warzone: 96,
+        cyberpunk: 68,
+        specs: {
+          vram: "16GB GDDR6",
+          barramento: "256-bit",
+          arquitetura: "Xe HPG",
+          ano: 2022,
+          tdp: "225W",
+          tecnologias: "XeSS, Ray Tracing"
+        },
+        pros: ["16GB de VRAM", "Boa evolução de software"],
+        contras: ["Nem sempre consistente em todos os jogos"]
+      },
+      {
+        nome: "Arc B580",
+        preco: 2000,
+        valorant: 330,
+        warzone: 98,
+        cyberpunk: 67,
+        specs: {
+          vram: "12GB GDDR6",
+          barramento: "192-bit",
+          arquitetura: "Xe2",
+          ano: 2024,
+          tdp: "190W",
+          tecnologias: "XeSS, Ray Tracing"
+        },
+        pros: ["Preço competitivo", "Boa proposta de custo-benefício"],
+        contras: ["Maturidade de drivers ainda pesa em alguns casos"]
+      }
+    ];
+
+    const gpu1Select = document.getElementById("gpu1");
+    const gpu2Select = document.getElementById("gpu2");
+    const customPrice1 = document.getElementById("customPrice1");
+    const customPrice2 = document.getElementById("customPrice2");
+    const compareBtn = document.getElementById("compareBtn");
+    const results = document.getElementById("results");
+    const winner = document.getElementById("winner");
+    const comparisonDetails = document.getElementById("comparisonDetails");
+    const detailsSection = document.getElementById("detailsSection");
+    const detailsContent = document.getElementById("detailsContent");
+    const toggleDetailsBtn = document.getElementById("toggleDetailsBtn");
+
+    const card1 = document.getElementById("card1");
+    const card2 = document.getElementById("card2");
+    const gpuCountHero = document.getElementById("gpuCountHero");
+
+    let detalhesVisiveis = true;
+
+    gpuCountHero.textContent = `${gpus.length} GPUs`;
+
+    function preencherSelects() {
+      gpus.forEach((gpu, index) => {
+        const option1 = document.createElement("option");
+        option1.value = index;
+        option1.textContent = gpu.nome;
+
+        const option2 = document.createElement("option");
+        option2.value = index;
+        option2.textContent = gpu.nome;
+
+        gpu1Select.appendChild(option1);
+        gpu2Select.appendChild(option2);
+      });
+
+      gpu1Select.selectedIndex = 0;
+      gpu2Select.selectedIndex = 1;
+      atualizarPrecoBase(gpu1Select, customPrice1);
+      atualizarPrecoBase(gpu2Select, customPrice2);
+    }
+
+    function atualizarPrecoBase(selectEl, inputEl) {
+      const gpu = gpus[selectEl.value];
+      inputEl.placeholder = `Ex: ${gpu.preco}`;
+    }
+
+    function calcularMedia(gpu) {
+      return (gpu.valorant + gpu.warzone + gpu.cyberpunk) / 3;
+    }
+
+    function formatarPreco(valor) {
+      return valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function limparDestaque() {
+      card1.classList.remove("highlight-winner");
+      card2.classList.remove("highlight-winner");
+    }
+
+    function gerarLista(lista) {
+      return `<ul>${lista.map(item => `<li>${item}</li>`).join("")}</ul>`;
+    }
+
+    function obterPrecoFinal(gpu, inputPreco) {
+      const valorDigitado = Number(inputPreco.value);
+      if (!isNaN(valorDigitado) && valorDigitado > 0) {
+        return valorDigitado;
+      }
+      return gpu.preco;
+    }
+
+    function renderizarDetalhes(gpuA, gpuB) {
+      detailsContent.innerHTML = `
+        <div class="details-grid">
+          <div class="details-card">
+            <h4>${gpuA.nome}</h4>
+            <p><strong>VRAM:</strong> ${gpuA.specs.vram}</p>
+            <p><strong>Barramento:</strong> ${gpuA.specs.barramento}</p>
+            <p><strong>Arquitetura:</strong> ${gpuA.specs.arquitetura}</p>
+            <p><strong>Ano:</strong> ${gpuA.specs.ano}</p>
+            <p><strong>TDP:</strong> ${gpuA.specs.tdp}</p>
+            <p><strong>Tecnologias:</strong> ${gpuA.specs.tecnologias}</p>
+            <p><strong>Pontos positivos:</strong></p>
+            ${gerarLista(gpuA.pros)}
+            <p><strong>Pontos negativos:</strong></p>
+            ${gerarLista(gpuA.contras)}
+          </div>
+
+          <div class="details-card">
+            <h4>${gpuB.nome}</h4>
+            <p><strong>VRAM:</strong> ${gpuB.specs.vram}</p>
+            <p><strong>Barramento:</strong> ${gpuB.specs.barramento}</p>
+            <p><strong>Arquitetura:</strong> ${gpuB.specs.arquitetura}</p>
+            <p><strong>Ano:</strong> ${gpuB.specs.ano}</p>
+            <p><strong>TDP:</strong> ${gpuB.specs.tdp}</p>
+            <p><strong>Tecnologias:</strong> ${gpuB.specs.tecnologias}</p>
+            <p><strong>Pontos positivos:</strong></p>
+            ${gerarLista(gpuB.pros)}
+            <p><strong>Pontos negativos:</strong></p>
+            ${gerarLista(gpuB.contras)}
+          </div>
+        </div>
+      `;
+      detailsSection.classList.remove("hidden");
+    }
+
+    function mostrarResultados(gpuA, gpuB, precoA, precoB) {
+      limparDestaque();
+
+      const avgA = calcularMedia(gpuA);
+      const avgB = calcularMedia(gpuB);
+
+      const costA = precoA / avgA;
+      const costB = precoB / avgB;
+
+      document.getElementById("name1").textContent = gpuA.nome;
+      document.getElementById("price1").textContent = formatarPreco(precoA);
+      document.getElementById("valorant1").textContent = gpuA.valorant;
+      document.getElementById("warzone1").textContent = gpuA.warzone;
+      document.getElementById("cyberpunk1").textContent = gpuA.cyberpunk;
+      document.getElementById("avg1").textContent = avgA.toFixed(1);
+      document.getElementById("cost1").textContent = `${formatarPreco(costA)} / FPS`;
+
+      document.getElementById("name2").textContent = gpuB.nome;
+      document.getElementById("price2").textContent = formatarPreco(precoB);
+      document.getElementById("valorant2").textContent = gpuB.valorant;
+      document.getElementById("warzone2").textContent = gpuB.warzone;
+      document.getElementById("cyberpunk2").textContent = gpuB.cyberpunk;
+      document.getElementById("avg2").textContent = avgB.toFixed(1);
+      document.getElementById("cost2").textContent = `${formatarPreco(costB)} / FPS`;
+
+      results.classList.remove("hidden");
+
+      const placaMaisForte = avgA > avgB ? gpuA : gpuB;
+      const placaMaisFraca = avgA > avgB ? gpuB : gpuA;
+
+      const desempenhoMaior = Math.max(avgA, avgB);
+      const desempenhoMenor = Math.min(avgA, avgB);
+
+      const precoMaior = Math.max(precoA, precoB);
+      const precoMenor = Math.min(precoA, precoB);
+
+      const diferencaDesempenho = ((desempenhoMaior - desempenhoMenor) / desempenhoMenor) * 100;
+      const diferencaPreco = ((precoMaior - precoMenor) / precoMenor) * 100;
+
+      let detalhes = "";
+      let melhorEscolha = null;
+
+      if (avgA === avgB && precoA === precoB) {
+        detalhes = `<p><span class="comparison-neutral">As duas placas têm desempenho e preço muito parecidos.</span></p>`;
+        winner.textContent = "🏆 As duas placas são escolhas bem parecidas.";
+      } else if (avgA === avgB) {
+        melhorEscolha = precoA < precoB ? gpuA : gpuB;
+
+        detalhes = `
+          <p><span class="comparison-neutral">As duas placas têm praticamente o mesmo desempenho.</span></p>
+          <p><span class="comparison-positive">${melhorEscolha.nome}</span> é a melhor escolha por custar menos.</p>
+        `;
+
+        winner.textContent = `🏆 Melhor escolha: ${melhorEscolha.nome}`;
+      } else {
+        detalhes = `
+          <p><span class="comparison-positive">${placaMaisForte.nome}</span> tem <span class="comparison-positive">${diferencaDesempenho.toFixed(1)}%</span> de desempenho a mais.</p>
+        `;
+
+        const maisForteEhGpuA = placaMaisForte.nome === gpuA.nome;
+        const precoMaisForte = maisForteEhGpuA ? precoA : precoB;
+        const precoMaisFraca = maisForteEhGpuA ? precoB : precoA;
+
+        if (precoMaisForte > precoMaisFraca) {
+          detalhes += `
+            <p>Mas ela custa <span class="comparison-neutral">${diferencaPreco.toFixed(1)}%</span> a mais.</p>
+          `;
+
+          if (diferencaDesempenho > diferencaPreco) {
+            melhorEscolha = placaMaisForte;
+            detalhes += `
+              <p><span class="comparison-positive">Vale a pena pagar mais</span>, porque o ganho de desempenho é maior que o aumento no preço.</p>
+            `;
+          } else {
+            melhorEscolha = placaMaisFraca;
+            detalhes += `
+              <p><span class="comparison-neutral">Não compensa tanto pagar mais</span>, porque o aumento no preço é maior que o ganho de desempenho.</p>
+            `;
+          }
+        } else if (precoMaisForte < precoMaisFraca) {
+          melhorEscolha = placaMaisForte;
+          detalhes += `
+            <p>E ela ainda custa menos, então é claramente a melhor escolha.</p>
+          `;
+        } else {
+          melhorEscolha = placaMaisForte;
+          detalhes += `
+            <p>Como o preço é igual, a mais forte é a melhor escolha.</p>
+          `;
+        }
+
+        winner.textContent = `🏆 Melhor escolha: ${melhorEscolha.nome}`;
+      }
+
+      if (melhorEscolha) {
+        if (melhorEscolha.nome === gpuA.nome) {
+          card1.classList.add("highlight-winner");
+        } else {
+          card2.classList.add("highlight-winner");
+        }
+      }
+
+      comparisonDetails.innerHTML = detalhes;
+      comparisonDetails.classList.remove("hidden");
+      winner.classList.remove("hidden");
+
+      renderizarDetalhes(gpuA, gpuB);
+      detalhesVisiveis = true;
+      detailsContent.classList.remove("hidden");
+      toggleDetailsBtn.textContent = "Ocultar detalhes";
+    }
+
+    compareBtn.addEventListener("click", () => {
+      const gpuA = gpus[gpu1Select.value];
+      const gpuB = gpus[gpu2Select.value];
+
+      if (gpu1Select.value === gpu2Select.value) {
+        limparDestaque();
+        results.classList.add("hidden");
+        comparisonDetails.classList.add("hidden");
+        detailsSection.classList.add("hidden");
+        winner.textContent = "Escolha duas placas diferentes para comparar.";
+        winner.classList.remove("hidden");
+        return;
+      }
+
+      const precoA = obterPrecoFinal(gpuA, customPrice1);
+      const precoB = obterPrecoFinal(gpuB, customPrice2);
+
+      mostrarResultados(gpuA, gpuB, precoA, precoB);
+    });
+
+    gpu1Select.addEventListener("change", () => atualizarPrecoBase(gpu1Select, customPrice1));
+    gpu2Select.addEventListener("change", () => atualizarPrecoBase(gpu2Select, customPrice2));
+
+    toggleDetailsBtn.addEventListener("click", () => {
+      detalhesVisiveis = !detalhesVisiveis;
+      detailsContent.classList.toggle("hidden", !detalhesVisiveis);
+      toggleDetailsBtn.textContent = detalhesVisiveis ? "Ocultar detalhes" : "Mostrar detalhes";
+    });
+
+    preencherSelects();
+  </script>
+</body>
+</html>
